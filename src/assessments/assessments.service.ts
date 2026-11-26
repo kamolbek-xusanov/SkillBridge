@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateAssessmentDto } from './dto/create-assessment.dto';
+import { UpdateAssessmentDto } from './dto/update-assessment.dto';
 
 @Injectable()
 export class AssessmentsService {
@@ -26,5 +27,22 @@ export class AssessmentsService {
                 type: dto.type,
             },
         });
+    }
+
+    async updateAssessment(id: number, dto: UpdateAssessmentDto) {
+        await this.getById(id)
+        return await this.prisma.assessment.update({
+            where: { id },
+            data: dto
+        })
+    }
+
+    async deleteAssessment(id: number) {
+        await this.getById(id)
+        const assessment = await this.prisma.assessment.delete({
+            where: { id }
+        })
+
+        return assessment
     }
 }
